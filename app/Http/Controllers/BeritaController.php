@@ -2,26 +2,20 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Berita;
+use Illuminate\Contracts\View\View;
 
 class BeritaController extends Controller
 {
-    //
-    public function index()
+    public function index(): View
     {
-        $beritas = Berita::paginate(6);
-        
+        $beritas = Berita::orderByDesc('published_at')->orderByDesc('id')->paginate(6);
+
         return view('page.berita', compact('beritas'));
     }
 
-
-    public function show($id)
-
+    public function show(Berita $berita): View
     {
-        $berita = Berita::findOrfail($id);
-
         return view('page.berita-detail', compact('berita'));
     }
-
 }

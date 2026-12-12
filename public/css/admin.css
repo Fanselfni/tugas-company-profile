@@ -1,0 +1,26 @@
+:root { --cv-navy: #132145; --cv-blue: #1646b8; --cv-line: #dce4ef; }
+.admin-page, .login-page { background: #f3f6fc; color: var(--cv-navy); }
+.brand { color: var(--cv-navy); font-weight: 750; }
+.brand small { font-size: .63rem; color: var(--cv-blue); margin-left: .3rem; letter-spacing: .07em; }
+.login-page { display: grid; min-height: 100vh; place-items: center; padding: 1rem; background: radial-gradient(ellipse at top, #dae8fc, #eff3fa 60%); }
+.login-panel { width: min(100%, 444px); border-radius: 1rem; }
+.admin-topbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .85rem clamp(1rem, 3vw, 2rem); min-height: 64px; background: #fff; border-bottom: 1px solid var(--cv-line); }
+.admin-shell { display: grid; grid-template-columns: 218px minmax(0, 1fr); min-height: calc(100vh - 64px); }
+.admin-sidebar { padding: 1.25rem .75rem; border-right: 1px solid var(--cv-line); background: #fff; }
+.admin-sidebar a { display: block; padding: .65rem .8rem; margin-bottom: .25rem; text-decoration: none; color: #3e4c67; font-weight: 550; border-radius: .45rem; }
+.admin-sidebar a:hover, .admin-sidebar .current { color: var(--cv-blue); background: #e7efff; }
+.admin-sidebar .website-link { margin-top: 1rem; }
+.admin-main { padding: clamp(1rem, 4vw, 2.5rem); }
+.eyebrow { font-size: .72rem; font-weight: 750; letter-spacing: .12em; color: var(--cv-blue); }
+.metric { border-color: var(--cv-line); box-shadow: 0 5px 16px #15244709; }
+a.metric:hover { border-color: #7f9ce5; }
+.admin-thumb { width: 46px; height: 36px; object-fit: cover; border-radius: .25rem; }
+.admin-preview { max-width: min(180px, 100%); max-height: 120px; object-fit: contain; }
+.admin-form { max-width: 760px; }
+.table th, .table td { padding: .75rem 1rem; }
+@media (max-width: 767.98px) {
+    .admin-shell { display: block; }
+    .admin-sidebar { border-right: none; border-bottom: 1px solid var(--cv-line); padding: .5rem .75rem; }
+    .admin-sidebar nav { display: flex; flex-wrap: wrap; gap: .25rem; }
+    .admin-sidebar a, .admin-sidebar .website-link { margin: 0; font-size: .85rem; padding: .4rem .55rem; }
+}

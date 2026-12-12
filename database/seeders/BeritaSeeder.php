@@ -170,7 +170,7 @@ class BeritaSeeder extends Seeder
         ];
 
          foreach ($beritas as $berita) {
-            Berita::create($berita );
+            Berita::firstOrCreate(['title' => $berita['title']], $berita);
         }
     }
     

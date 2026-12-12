@@ -1,43 +1,30 @@
 @extends('layouts.app')
 
-@section('title','Berita')
+@section('title', 'Berita')
 
 @section('content')
-<div class="container flex-grow-1 mt-5 mb-2 d-flex flex-column 
-justify-content-center align-items-center">
-    <div class="md-4 text-center">
-        <h2 class="fw-bold">Berita Terbaru</h2>
-        <p class="text-muted">Daftar berita terkini tentang perusahaan</p>
-    </div>
-    <div class="row g-4">
-        @foreach ($beritas as $berita)
-        <div class="col-md-4">
-            <div class="card h-100 shadow-sm border-0">
-                <img src="{{ asset('images/'.$berita->image)}}" alt="" class="card-img-top"
-                    style="height: 200px; object-fit: cover;">
-                <div class="card-body">
-                    <h5 class="card-title mb-2">{{ $berita->title }}</h5>
-                    <p class="card-text">{{ Str::limit($berita->description, 50)}}</p>
+    <section class="container py-5">
+        <h1 class="h2">Berita Terbaru</h1>
+        <p class="text-secondary mb-4">Kabar dan kegiatan terbaru dari perusahaan.</p>
+        <div class="row g-4">
+            @forelse ($beritas as $berita)
+                <div class="col-sm-6 col-lg-4">
+                    <article class="card h-100 shadow-sm">
+                        @if ($berita->imageUrl())
+                            <img class="card-img-top" src="{{ $berita->imageUrl() }}" alt="{{ $berita->title }}" loading="lazy" style="aspect-ratio: 16 / 10; object-fit: cover;">
+                        @endif
+                        <div class="card-body d-flex flex-column align-items-start">
+                            <p class="small text-secondary mb-2">{{ $berita->published_at }} {{ $berita->author ? '· '.$berita->author : '' }}</p>
+                            <h2 class="h5 card-title">{{ $berita->title }}</h2>
+                            <p class="card-text">{{ Str::limit($berita->description ?? '', 110) }}</p>
+                            <a href="{{ route('berita.show', $berita) }}" class="btn btn-outline-primary mt-auto">Baca berita</a>
+                        </div>
+                    </article>
                 </div>
-                <div class="card-footer bg-white border-0 pb-3">
-                    <div class="mb-2">
-                        <small class="text-muted">Source : {{ $berita->source }}</small>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Author : {{ $berita->author }}</small>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Published : {{ $berita->published_at }}</small>
-                    </div>
-                    <a href="{{ route('berita.show', $berita->id) }}" class="btn" style="background-color: #00138e; border-color: #00138e; color: white;">Detail Berita</a>
-                </div>
-            </div>
+            @empty
+                <p class="text-secondary">Belum ada berita.</p>
+            @endforelse
         </div>
-        @endforeach
-    </div>
-    <div class="mt-4">
-        {{ $beritas->links() }}
-    </div>
-</div>
-</div>
+        <div class="mt-4">{{ $beritas->links() }}</div>
+    </section>
 @endsection

@@ -1,39 +1,18 @@
 @extends('layouts.app')
 
-@section('title','Berita-Detail')
+@section('title', $berita->title)
 
 @section('content')
-<div class="container flex-grow-1 mt-5 mb-2 d-flex flex-column 
-justify-content-center align-items-center">
-<div>
-    <a href="{{ route('berita.index') }}" class="btn btn-secondary mb-3">
-        <i class="fas fa-arrow-left"></i> Kembali
-    </a>
-</div>
-    <div class="md-4 text-center">
-        <h2 class="fw-bold">Detail Berita</h2>
-        <p class="text-muted">Informasi lengkap tentang berita perusahaan</p>
-    </div>
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card h-100 shadow-sm border-0">
-                <img src="{{ asset('images/'.$berita->image)}}" alt="" class="card-img-top"
-                    style="height: 400px; object-fit: cover;">
-                <div class="card-body">
-                    <h5 class="card-title mb-4">{{ $berita->title }}</h5>
-                    <p class="card-text">{{ $berita->description }}</p>
-                </div>
-                <div class="card-footer bg-white border-0 pb-3">
-                    <div class="mb-2">
-                        <small class="text-muted">Source : {{ $berita->source }}</small>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Author : {{ $berita->author }}</small>
-                    </div>
-                    <div class="mb-2">
-                        <small class="text-muted">Published : {{ $berita->published_at }}</small>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <article class="container py-5" style="max-width: 860px;">
+        <a href="{{ route('berita.index') }}">← Kembali ke Berita</a>
+        <h1 class="h2 mt-3">{{ $berita->title }}</h1>
+        <p class="text-secondary">{{ $berita->published_at }} {{ $berita->author ? '· '.$berita->author : '' }}</p>
+        @if ($berita->imageUrl())
+            <img src="{{ $berita->imageUrl() }}" alt="{{ $berita->title }}" class="img-fluid rounded w-100 mb-4" style="max-height: 480px; object-fit: cover;">
+        @endif
+        <p class="fs-5" style="white-space: pre-line;">{{ $berita->description }}</p>
+        @if ($berita->source)
+            <p class="small text-break text-secondary">Sumber: {{ $berita->source }}</p>
+        @endif
+    </article>
 @endsection
